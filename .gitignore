@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.tgz
+.build/
+DerivedData/
+examples/desktop/build/
+examples/react/dist/
+.swiftpm/

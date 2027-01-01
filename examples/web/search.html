@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A search bar that answers</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:400 16px/1.5 system-ui,sans-serif;color:#16181d;background:#f4f5f7;display:grid;place-items:center;padding:24px}button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid #6f95ff;outline-offset:3px}
+main{width:min(620px,100%)}form{display:flex;align-items:center;gap:14px;height:84px;padding:0 24px 0 12px;border-radius:42px;background:#0c0d11;color:#fff}.orb{width:60px;flex:none}input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:20px}input::placeholder{color:#a9aebb}form:focus-within{box-shadow:0 0 0 3px #a9c0ff}#a{margin:22px 28px 0;font-size:19px;min-height:6em}#a small{display:block;color:#5d6370;margin-top:10px;font-size:14.5px}
+</style></head><body><main><form id="f"><div class="orb" id="orb"></div><input id="q" aria-label="Ask about your sales" placeholder="Ask about your sales" autocomplete="off"></form><p id="a" aria-live="polite"></p></main>
+<script src="../../dist/forma-orbs.js"></script><script>
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const orb = Forma.createOrb('#orb', { piece: 'shell', color: 'cobalt', quality: 'medium' }); let run = 0;
+$('q').oninput = () => { orb.setState('listening'); orb.setLevel(0.6); };
+async function ask(q) {   // your own search or model goes here
+  const me = ++run; $('a').textContent = ''; orb.setVoice(null); orb.setState('thinking'); await wait(1500); if (me !== run) return; orb.setState('speaking');
+  for (const w of 'Tuesday. You sold 214 loaves, a third more than usual. It rained, and the market next door was closed.'.split(' ')) { $('a').textContent += w + ' '; await wait(75); if (me !== run) return; }
+  $('a').insertAdjacentHTML('beforeend', '<small>From 3 tills, 9 to 15 December</small>'); orb.setState('idle'); }
+$('f').onsubmit = (e) => { e.preventDefault(); if ($('q').value.trim()) ask($('q').value); };
+</script></body></html>

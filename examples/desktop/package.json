@@ -1,0 +1,7 @@
+{
+  "name": "memo", "productName": "Memo", "version": "1.0.0", "private": true, "description": "Voice notes from anywhere. An example of a Forma orb in a desktop app.", "author": "Forma",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "windows": "electron-packager . Memo --platform=win32 --arch=x64 --out=build --overwrite", "mac": "electron-packager . Memo --platform=darwin --arch=arm64 --out=build --overwrite" },
+  "dependencies": { "forma-orbs": "github:bhanukowshik-cpu/forma-orbs" },
+  "devDependencies": { "@electron/packager": "^18.0.0", "electron": "^39.0.0" }
+}

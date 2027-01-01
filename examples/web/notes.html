@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meeting notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:400 16px/1.5 system-ui,sans-serif;color:#1d1f24;background:#f4f5f7;padding:28px}button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid #6f95ff;outline-offset:3px}
+main{max-width:620px;margin:0 auto}header{display:flex;align-items:center;gap:16px;background:#0c0d11;color:#fff;border-radius:26px;padding:12px 20px 12px 12px}.orb{width:72px;flex:none}header b{font-weight:500;font-size:18px;display:block}header span{color:#a9aebb}header button{margin-left:auto;border:0;border-radius:30px;background:#fff;color:#0c0d11;padding:12px 18px;font-weight:500}.l{padding:16px 20px 0;font-size:18px;animation:up .35s ease-out}.l small{display:block;color:#5d6370;font-size:14px}@keyframes up{from{opacity:0;transform:translateY(8px)}}@media (prefers-reduced-motion:reduce){.l{animation:none}}
+</style></head><body><main><header><div class="orb" id="orb"></div><div><b id="t">Design review</b><span id="s">Ready</span></div><button id="go">Start</button></header><div id="log" aria-live="polite"></div></main>
+<script src="../../dist/forma-orbs.js"></script><script>
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const orb = Forma.createOrb('#orb', { piece: 'ferro', color: 'cobalt', quality: 'medium' }); let run = 0;
+const TALK = [['Maya', 'Can we open the second studio in March?'], ['Jon', 'If the lease is signed by the tenth, yes.'], ['Maya', 'Then I’ll call them tomorrow.']];   // your live transcript goes here
+const line = (who, t) => $('log').insertAdjacentHTML('beforeend', `<div class="l"><small>${who}</small>${t}</div>`);
+$('go').onclick = async () => { const me = ++run; $('log').textContent = ''; $('go').hidden = true; orb.setState('listening'); $('s').textContent = 'Taking notes'; await wait(500);
+  for (const [a, b] of TALK) { line(a, b); await wait(1700); if (me !== run) return; } orb.setState('thinking'); $('s').textContent = 'Writing it up'; await wait(1800); orb.setState('speaking'); $('s').textContent = 'Done'; line('Summary', 'Maya calls about the lease tomorrow. It must be signed by 10 March.'); await wait(2400); orb.setState('idle'); $('go').hidden = false; $('go').textContent = 'Again'; };
+</script></body></html>

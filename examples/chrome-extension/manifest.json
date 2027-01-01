@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Aloud",
+  "version": "1.0",
+  "description": "Reads the page, or the words you selected, out loud. An example of a Forma orb in a browser extension.",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_title": "Read this page aloud", "default_icon": { "32": "icon-32.png", "128": "icon-128.png" } },
+  "icons": { "32": "icon-32.png", "128": "icon-128.png" },
+  "background": { "service_worker": "background.js" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+A" } } }
+}

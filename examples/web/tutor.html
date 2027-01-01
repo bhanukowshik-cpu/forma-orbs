@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A tutor with a face</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:400 16px/1.5 system-ui,sans-serif;color:#2a211a;background:#d9d3c6;display:grid;place-items:center;padding:24px}button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid #6f95ff;outline-offset:3px}
+main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center;gap:36px;max-width:760px}h1{font-size:38px;line-height:1.08;letter-spacing:-.03em;font-weight:500;margin:0 0 26px;min-height:3.3em;display:flex;align-items:end}main button{border:0;border-radius:30px;background:#2a211a;color:#fff;padding:14px 24px;font-size:18px;margin:0 8px 8px 0}@media (max-width:560px){main{grid-template-columns:1fr}.orb{max-width:240px}}
+</style></head><body><main><div class="orb" id="orb"></div><div><h1 id="t" aria-live="polite">How do you say good morning in French?</h1><button data-ok="">Bonsoir</button><button data-ok="1">Bonjour</button></div></main>
+<script src="../../dist/forma-orbs.js"></script><script>
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const orb = Forma.createOrb('#orb', { piece: 'face', color: 'Amara', theme: 'light', state: 'listening', label: 'Your tutor' }); let run = 0;
+document.querySelectorAll('button').forEach((b) => { b.onclick = async () => { const me = ++run, ok = b.dataset.ok; orb.setState(ok ? 'speaking' : 'thinking'); $('t').textContent = ok ? 'Yes! Bonjour it is.' : 'Close. That’s for the evening.'; await wait(3600); if (me !== run) return; orb.setState('listening'); $('t').textContent = 'How do you say good morning in French?'; }; });
+</script></body></html>

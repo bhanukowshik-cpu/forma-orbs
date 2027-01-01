@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A loading screen worth watching</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:400 16px/1.5 system-ui,sans-serif;color:#fff;background:#000;display:grid;place-items:center;text-align:center;overflow:hidden}button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid #6f95ff;outline-offset:3px}
+main{display:grid;justify-items:center;gap:30px;padding:24px}.orb{width:min(56vh,82vw,460px)}h1{font-size:30px;font-weight:500;letter-spacing:-.02em;margin:0;min-height:1.4em}button{border:0;border-radius:30px;background:#fff;color:#000;padding:13px 24px;font-weight:500}button[hidden]{display:block;visibility:hidden}
+</style></head><body><main><div class="orb" id="orb"></div><h1 id="t" role="status"></h1><button id="go" hidden>Plan another</button></main>
+<script src="../../dist/forma-orbs.js"></script><script>
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const orb = Forma.createOrb('#orb', { piece: 'water' });
+const STEPS = ['Checking the tide', 'Finding quiet beaches', 'Booking the small boat'];
+async function plan() { $('go').hidden = true; orb.setState('thinking'); for (const s of STEPS) { $('t').textContent = s; await wait(2200); }   // wait for your own work here
+  orb.setState('speaking'); $('t').textContent = 'Your weekend is ready'; await wait(2600); orb.setState('idle'); $('go').hidden = false; }
+$('go').onclick = plan; plan();
+</script></body></html>

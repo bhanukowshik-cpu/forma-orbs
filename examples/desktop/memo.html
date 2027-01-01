@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Memo</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; media-src blob:; worker-src blob:">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:transparent;font:500 15px/1.35 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#fff;-webkit-user-select:none}
+.bar{-webkit-app-region:drag;position:absolute;inset:14px;display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:18px;padding:0 20px 0 14px;border-radius:40px;background:#0b0c10;border:1px solid #2a2d36}
+.orb{width:96px}.t{font-size:17px}.s{color:#a7acb9;font-size:13.5px;font-weight:400;margin-top:3px;font-variant-numeric:tabular-nums}kbd{font:inherit;color:#d5d9e3}
+.btns{display:flex;gap:6px;-webkit-app-region:no-drag}button{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#23262f}button:hover{background:#323643}button:focus-visible{outline:2px solid #8fb0ff}button.main{background:#fff;color:#0b0c10}svg{width:19px;height:19px;fill:currentColor}[hidden]{display:none!important}
+</style></head><body><div class="bar"><div class="orb" id="orb"></div><div aria-live="polite"><div class="t" id="t"></div><div class="s" id="s"></div></div>
+<div class="btns"><button class="main" id="go"></button><button id="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button></div></div>
+<script src="node_modules/forma-orbs/dist/forma-orbs.js"></script><script src="memo.js"></script></body></html>

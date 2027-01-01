@@ -1,0 +1,25 @@
+{
+  "name": "forma-orbs",
+  "version": "1.0.0",
+  "description": "Live orbs for voice and AI apps. Idle, listening, thinking and speaking, moved by a real voice.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bhanu Kowshik",
+  "repository": { "type": "git", "url": "git+https://github.com/bhanukowshik-cpu/forma-orbs.git" },
+  "keywords": ["orb", "voice", "ai", "agent", "webgl", "shader", "react", "swiftui", "visualizer"],
+  "sideEffects": ["./src/element.js"],
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
+    "./react": { "types": "./src/react.d.ts", "default": "./src/react.js" },
+    "./element": "./src/element.js",
+    "./pieces/*": "./src/pieces/*.js",
+    "./dist/*": "./dist/*"
+  },
+  "files": ["src", "dist", "native", "Package.swift", "examples", "README.md", "AGENTS.md", "THIRD_PARTY.md"],
+  "scripts": { "test": "node test/pieces.mjs" },
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } }
+}
