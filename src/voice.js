@@ -7,8 +7,15 @@ let shared = null;
 /** One audio context for the page. Browsers only let it start after a tap or key press. */
 export function audioContext() {
   shared = shared && shared.state !== 'closed' ? shared : new (globalThis.AudioContext || globalThis.webkitAudioContext)();
-  if (shared.state !== 'running') shared.resume().catch(() => {});
+  if (shared.state !== 'running') { shared.resume().catch(() => {}); wakeLater(); }
   return shared;
+}
+// Connected before anyone has clicked? Then the browser keeps it asleep. Wake it on the next click, key or sound.
+let waiting = false;
+function wakeLater() {
+  if (waiting || !globalThis.document) return; waiting = true; const on = ['pointerup', 'click', 'keydown', 'touchend', 'play'];
+  const wake = () => shared?.resume().then(() => { if (shared.state !== 'running') return; waiting = false; on.forEach((e) => document.removeEventListener(e, wake, true)); }, () => {});
+  on.forEach((e) => document.addEventListener(e, wake, true));
 }
 class NodeInput extends BufferAnalysis {
   constructor(make, done) { super(1); this.make = make; this.done = done; }

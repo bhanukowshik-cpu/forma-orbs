@@ -14,7 +14,7 @@ export function Orb({ piece = 'filament', state = 'idle', color, theme = 'dark',
   useEffect(() => { orb.current?.setState(state); }, [state]);
   useEffect(() => { orb.current?.setTheme(theme); }, [theme]);
   useEffect(() => { orb.current?.setPaused(paused); }, [paused, quality, label]);
-  useEffect(() => { if (level === undefined) orb.current?.setVoice(voice ?? null).catch((e) => err.current?.(e)); }, [voice, level === undefined, quality, label]);
+  useEffect(() => { if (level === undefined) orb.current?.setVoice(voice ?? null).catch((e) => { err.current ? err.current(e) : console.warn('forma-orbs:', e.message); }); }, [voice, level === undefined, quality, label]);
   useEffect(() => { if (level !== undefined) orb.current?.setLevel(level); }, [level, quality, label]);
   useImperativeHandle(orbRef, () => orb.current, [quality, label]);
   return createElement('div', { ref: host, ...rest, style: { width: size ?? '100%', ...style } });

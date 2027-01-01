@@ -7,6 +7,7 @@ export async function open({ width = 1200, height = 900, scale = 1, dir = root, 
   await new Promise((ok) => srv.listen(0, '127.0.0.1', ok)); const base = `http://localhost:${srv.address().port}`;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'forma-orbs-')), bin = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const chrome = spawn(bin, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + tmp, '--no-first-run', '--mute-audio', '--autoplay-policy=no-user-gesture-required', ...args, 'about:blank'], { stdio: 'ignore' });
+  process.on('exit', () => chrome.kill());   // a check that crashes must not leave its browser running
   let shut = false; const close = async () => { if (shut) return; shut = true; clearTimeout(limit); srv.close(); srv.closeAllConnections?.(); chrome.kill(); await nap(400); try { fs.rmSync(tmp, { recursive: true, force: true }); } catch {} };
   const limit = setTimeout(async () => { console.error('browser: out of time'); await close(); process.exit(1); }, seconds * 1000);
   let port; for (let i = 0; i < 60 && !port; i++) { await nap(200); try { port = fs.readFileSync(tmp + '/DevToolsActivePort', 'utf8').split('\n')[0]; } catch {} }
@@ -15,7 +16,7 @@ export async function open({ width = 1200, height = 900, scale = 1, dir = root, 
   const call = (method, params = {}) => new Promise((r) => { wait[++n] = r; ws.send(JSON.stringify({ id: n, method, params })); });
   await call('Runtime.enable'); await call('Log.enable'); await call('Page.enable'); await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: false });
   return { base, log, call, close,
-    go: async (u) => { await call('Page.navigate', { url: u.startsWith('http') ? u : base + u }); await nap(500); },
+    go: async (u) => { await call('Page.navigate', { url: /^(http|file)/.test(u) ? u : base + u }); await nap(500); },
     run: async (code) => { const m = await call('Runtime.evaluate', { expression: code, awaitPromise: true, returnByValue: true, userGesture: true }); if (m.result?.exceptionDetails) throw new Error(m.result.exceptionDetails.exception?.description || m.result.exceptionDetails.text); return m.result?.result?.value; },
     shot: async (file, q = 88) => { const m = await call('Page.captureScreenshot', { format: 'jpeg', quality: q }); fs.writeFileSync(file, Buffer.from(m.result.data, 'base64')); } };
 }

@@ -14,6 +14,7 @@ const SIZE = 0.94;   // every piece fills this much of its box, whatever its own
  */
 export function createOrb(target, options = {}) {
   const host = typeof target === 'string' ? document.querySelector(target) : target;
+  if (!host && typeof target === 'string') throw new TypeError(`createOrb: nothing on the page matches "${target}". Is the script running before the element exists?`);
   if (!host?.append || host.tagName === 'CANVAS') throw new TypeError('createOrb needs an element to put the orb in, such as a <div>.');
   const o = { piece: 'filament', state: 'idle', theme: 'dark', quality: 'high', color: undefined, label: '', ...options };
   let item, live = null, canvas = null, turn = 0, paused = false, gone = false, voice = null, voiceTurn = 0, raf = 0, last = 0, levels = null, failed = null;
@@ -85,7 +86,8 @@ export function createOrb(target, options = {}) {
     setState(s) { o.state = check(s); if (live) { live.setState(s); if (!given) hum(); } return orb; },
     /** A name from the piece's colours, or one hex colour. */
     setColor(c) {
-      o.color = c; if (!live) return orb; const v = dye(item, c); if (v === undefined) return orb;
+      const had = o.color != null; o.color = c; if (!live) return orb; if (c == null) { if (had) orb.ready = build(); return orb; }   // no colour: back to the piece's own
+      const v = dye(item, c); if (v === undefined) return orb;
       if (item.face) live.setLook(typeof v === 'string' ? live.face.PEOPLE[v] : v); else live.setColors?.(v); return orb;
     },
     /** What the orb moves to. See openVoice for what you can pass; null goes back to its own made-up voice. */

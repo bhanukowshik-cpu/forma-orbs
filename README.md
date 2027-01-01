@@ -49,7 +49,7 @@ document.querySelector('#talk').onclick = () => {
 };
 ```
 
-The orb fills the width of its box, so give the box a width. Browsers only allow the microphone after a click, on https pages and on localhost.
+The orb fills the width of its box, so give the box a width. Inside a flex row, a box with no width is 0 wide and you see nothing. Connect a voice inside a click: browsers keep sound asleep until then. The microphone also needs an https page or localhost, and people can say no: `orb.setVoice('microphone').catch(showMessage)`.
 
 ### React and Next.js
 
@@ -71,7 +71,7 @@ export default function Assistant({ yourAudio }) {
 }
 ```
 
-`yourAudio` is an `<audio>` element or a live call.
+`yourAudio` is an `<audio>` element or a live call. To answer, set the state to `speaking` and play it. Add `onError` to hear about a blocked microphone or file. React also takes `level`, `paused`, `size` and `orbRef`.
 
 ### iPhone, iPad and Mac (SwiftUI)
 
@@ -115,7 +115,7 @@ It answers with `loaded`, `ready` and `error`, through `window.FormaAndroid.mess
 
 The microphone, audio files and live streams are tested. The services in the table hand you one of those, but this kit has not been run against a live account of each.
 
-Speech files on another site (a CDN, say) need `crossorigin="anonymous"` on the `<audio>` element, set before its `src`, and that site must send an `Access-Control-Allow-Origin` header. Without them the sound plays as normal, the orb stays calm, and you get a clear error.
+Speech files on another site (a CDN, say) need `crossorigin="anonymous"` on the `<audio>` element, set before its `src`, and that site must send an `Access-Control-Allow-Origin` header. Without them the sound plays as normal, the orb stays calm, and `setVoice` rejects with a clear error (in React, through `onError`).
 
 A typical turn:
 
@@ -125,6 +125,7 @@ orb.setState('listening'); await orb.setVoice('microphone');
 orb.setState('thinking');  await orb.setVoice(null);
 // the answer arrives
 orb.setState('speaking');  await orb.setVoice(audioElement);
+audioElement.play();
 audioElement.onended = () => orb.setState('idle');
 ```
 

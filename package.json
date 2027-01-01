@@ -1,6 +1,6 @@
 {
   "name": "forma-orbs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live orbs for voice and AI apps. Idle, listening, thinking and speaking, moved by a real voice.",
   "type": "module",
   "license": "MIT",
