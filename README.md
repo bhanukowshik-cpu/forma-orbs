@@ -2,7 +2,30 @@
 
 Give your AI its own look. Live orbs for voice and AI apps: each one listens, thinks and speaks along with your product, and moves to the real voice.
 
-## Start
+## Start in one minute
+
+Nothing to install. Paste this into a file called `orb.html` and open it:
+
+```html
+<!doctype html>
+<body style="background: #000">
+  <forma-orb piece="mercury" style="width: 280px"></forma-orb>
+  <button>Talk to it</button>
+
+  <script src="https://cdn.jsdelivr.net/gh/bhanukowshik-cpu/forma-orbs@1/dist/forma-orbs.js"></script>
+  <script>
+    const orb = document.querySelector('forma-orb');
+    document.querySelector('button').onclick = () => {
+      orb.setAttribute('state', 'listening');
+      orb.voice = 'microphone';
+    };
+  </script>
+</body>
+```
+
+That one file holds every orb (about 1.3 MB). In a real app, install the package instead, and only the orb you use is loaded.
+
+## In your app
 
 ```bash
 npm install github:bhanukowshik-cpu/forma-orbs
@@ -10,31 +33,45 @@ npm install github:bhanukowshik-cpu/forma-orbs
 
 Have the folder already, from the ZIP? Put it in your project and run `npm install ./forma-orbs`.
 
+```html
+<div id="orb" style="width: 280px"></div>
+<button id="talk">Talk to it</button>
+```
+
 ```js
 import { createOrb } from 'forma-orbs';
 
-const orb = createOrb('#orb', { piece: 'filament', color: '#7c5cff' });
+const orb = createOrb('#orb', { piece: 'mercury' });
 
-orb.setState('listening');
-await orb.setVoice('microphone');     // after a tap or click
+document.querySelector('#talk').onclick = () => {
+  orb.setState('listening');
+  orb.setVoice('microphone');
+};
 ```
 
-`#orb` is any element. The orb fills its width, so size it with CSS.
-
-No build step? One file does it:
-
-```html
-<script src="forma-orbs.js"></script>   <!-- from the dist folder -->
-<forma-orb piece="mercury" state="speaking" style="width:240px"></forma-orb>
-```
+The orb fills the width of its box, so give the box a width. Browsers only allow the microphone after a click, on https pages and on localhost.
 
 ### React and Next.js
 
 ```jsx
+'use client';
+import { useState } from 'react';
 import { Orb } from 'forma-orbs/react';
 
-<Orb piece="veil" state={state} voice={audioElement} color="#7c5cff" size={240} />
+export default function Assistant({ yourAudio }) {
+  const [state, setState] = useState('idle');
+  const voice = { listening: 'microphone', speaking: yourAudio }[state];
+
+  return (
+    <>
+      <Orb piece="mercury" state={state} voice={voice} size={280} />
+      <button onClick={() => setState('listening')}>Talk to it</button>
+    </>
+  );
+}
 ```
+
+`yourAudio` is an `<audio>` element or a live call.
 
 ### iPhone, iPad and Mac (SwiftUI)
 

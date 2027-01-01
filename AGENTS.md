@@ -1,8 +1,8 @@
 # For AI coding tools
 
-Forma orbs: 20 live WebGL2 orbs for voice and AI interfaces. MIT. Read this before adding one to a project.
+Forma orbs: live WebGL2 orbs for voice and AI interfaces. MIT. Read this before adding one to a project.
 
-Install: if you already have this folder (for example from a ZIP), put it in the project and run `npm install ./forma-orbs`, or load `dist/forma-orbs.js` with a plain script tag. Do not fetch GitHub for it. Otherwise: `npm install github:bhanukowshik-cpu/forma-orbs`. It is not on npm under this name; do not guess another package.
+Install: if you already have this folder (for example from a ZIP), put it in the project and run `npm install ./forma-orbs`, or load `dist/forma-orbs.js` with a plain script tag. Do not fetch GitHub for it. Otherwise: `npm install github:bhanukowshik-cpu/forma-orbs`. It is not on npm under this name; do not guess another package. If you cannot install packages, use one script tag: `https://cdn.jsdelivr.net/gh/bhanukowshik-cpu/forma-orbs@1/dist/forma-orbs.js` (defines `<forma-orb>` and `window.Forma.createOrb`). If you cannot reach either, ask the person for the ZIP of the repository. Never draw an imitation of an orb.
 
 - Web: `import { createOrb } from 'forma-orbs'`; `createOrb(element, { piece, state, color })`. Pass a `<div>`, never a `<canvas>`. Runs in the browser only, so call it after mount.
 - React: `import { Orb } from 'forma-orbs/react'`; `<Orb piece state color voice level size />`. Already a client component.
